@@ -12,4 +12,9 @@
     - git checkout feature/votrefeature
     - git push -u origin feature/votrefeature
 
+## Technologies utilisées
+
+- Python
+    - Flask ( architecture serveur )
+
 ## Architecure serveur
