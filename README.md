@@ -1,5 +1,7 @@
 # README : Projet CLIP 
 
+- L'objectif de ce projet est de réaliser un modèle nommé "CLIP" qui doit être capable de donner la phrase la plus proche d'une image ou l'inverse.
+
 ## GitFlow
 
 - Deux branches principales main et devlop ; 
@@ -9,3 +11,5 @@
     - git branch feature/votrefeature
     - git checkout feature/votrefeature
     - git push -u origin feature/votrefeature
+
+## Architecure serveur
