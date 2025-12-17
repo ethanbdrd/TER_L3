@@ -17,4 +17,6 @@
 - Python
     - Flask ( architecture serveur )
 
-## Architecure serveur
+## Architecure du projet
+
+!["Schéma présentant l'architcture du projet"](./images/architectureProjet.png)
