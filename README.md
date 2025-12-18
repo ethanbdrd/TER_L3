@@ -13,7 +13,7 @@ s'il y a un éléphant ou non dans l'image envoyée par l'utilisateur. **La fonc
 
 - Lorsque vous souhaitez développer une feature de votre côté :
 ```bash
-git checkout develop
+git checkout devlop
 ```    
 ```bash
 git branch feature/votrefeature
