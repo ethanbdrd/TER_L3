@@ -33,6 +33,21 @@
             </button>
         </form>
 
+        {% if prediction %}
+        <div class="result-card">
+            <div class="result-icon">
+                {% if "pas" in prediction %} ❌ {% else %} 🐘 {% endif %}
+            </div>
+            
+            <div class="result-text">
+                <h2>{{ prediction }}</h2>
+                <p>Indice de confiance : <strong>{{ probability }}%</strong></p>
+            </div>
+            
+            <a href="/" class="reset-btn">Nouvelle image</a>
+        </div>
+        {% endif %}
+
         <script>
             //Affiche un temoin pour que l'utilisateur sache si son image est bien uplaodé
             document.getElementById('file-upload').onchange = function() {

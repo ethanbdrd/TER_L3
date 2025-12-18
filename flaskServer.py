@@ -32,8 +32,10 @@ def traitement():
 
         instanceModel = requestObject("file",text=None,file=image)
         resultat,score=instanceModel.doPredictionOnFile()
+        image.close()
 
-        message_retour = f"{resultat} avec un score de {1-score}"
+        pourcentage_score = round((1-score)*100,2)
+        return render_template('index.html',prediction=resultat,probability=pourcentage_score)
 
     elif text.get("text"):
 
