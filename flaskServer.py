@@ -16,7 +16,6 @@ def traitement():
 
     text = request.form
     file = request.files
-    print(file)
     message_retour = "" 
 
     if file.get("file"):
@@ -32,4 +31,3 @@ def traitement():
         return "Erreur : Aucune donnée fournie", 400
     
     return message_retour
-
