@@ -16,6 +16,8 @@
 
 - Python
     - Flask ( architecture serveur )
+	- pip install Flask
+	- flask --app ./src/flaskServer.py run ( Ouvre un serveur de test local )
 
 ## Architecure du projet
 
