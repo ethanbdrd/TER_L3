@@ -2,7 +2,12 @@
 
 - L'objectif de ce projet est de réaliser un modèle nommé "CLIP" qui doit être capable de donner la phrase la plus proche d'une image ou l'inverse.
 
-## GitFlow
+- Aujourd'hui le projet est dans une phase de prototypage. Le modèle actuel n'est pas CLIP mais un modèle capable de reconnaître
+s'il y a un éléphant ou non dans l'image envoyée par l'utilisateur. La fonctionnalité d'envoie de texte n'est pas implémentée.
+
+---
+
+# GitFlow
 
 - Deux branches principales main et devlop ; 
 
@@ -20,7 +25,9 @@ git checkout feature/votrefeature
 git push -u origin feature/votrefeature
 ```
 
-## Technologies utilisées
+---
+
+# Technologies utilisées
 
 - Flask ( architecture serveur )
 ```bash
@@ -52,10 +59,14 @@ pip install numpy
 import numpy
 ```
 
-## Architecure du projet
+---
+
+# Architecure du projet
 
 !["Schéma présentant l'architcture du projet"](./images/architectureProjet.png)
 
-## Architecture du serveur
+---
+
+# Architecture du serveur
 
 !["Schéma présentant l'architecture du serveur"](./images/serverUML.png)
