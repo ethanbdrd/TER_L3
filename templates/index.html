@@ -12,17 +12,19 @@
         <h1>CLIP Proto</h1>
 
         <form action="/predict" method="post" enctype="multipart/form-data" class="search-box">
-            
+    
             <label for="file-upload" class="icon-btn" title="Choisir une image">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
                 </svg>
             </label>
-            
+        
             <input id="file-upload" type="file" name="file" accept="image/*">
-
-            <input type="text" name="text" placeholder="Décrivez une image ou uploadez un fichier..." autocomplete="off">
-
+        
+            <span id="file-name-display" style="color: #10a37f; margin-right: 10px; font-size: 0.9em; white-space: nowrap;"></span>
+        
+            <input id="text-upload" type="text" name="text" placeholder="Décrivez une image ou uploadez un fichier..." autocomplete="off">
+        
             <button type="submit" class="icon-btn submit-btn" title="Envoyer">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="22" y1="2" x2="11" y2="13"></line>
@@ -30,6 +32,14 @@
                 </svg>
             </button>
         </form>
+
+        <script>
+            document.getElementById('file-upload').onchange = function() {
+                if(this.files[0]) {
+                    document.getElementById('file-name-display').textContent = "Image uploadé !";
+            }
+        };
+        </script>
 
     </div>
 
