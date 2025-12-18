@@ -7,17 +7,33 @@
 - Deux branches principales main et devlop ; 
 
 - Lorsque vous souhaitez développer une feature de votre côté :
-    - git checkout devlop
-    - git branch feature/votrefeature
-    - git checkout feature/votrefeature
-    - git push -u origin feature/votrefeature
+```bash
+git checkout develop
+```    
+```bash
+git branch feature/votrefeature
+```
+```bash
+git checkout feature/votrefeature
+```
+```bash
+git push -u origin feature/votrefeature
+```
 
 ## Technologies utilisées
 
-- Python
-    - Flask ( architecture serveur )
-	- pip install Flask
-	- flask --app flaskServer.py run ( Ouvre un serveur de test local )
+- Flask ( architecture serveur )
+```bash
+pip install Flask
+```
+```python
+# Lancement d'un serveur flask local.
+flask --app flaskServer.py run ``` 
+
+- Blibliothèque PILLOW ( traitement des images )
+```
+from PIL import Image
+```
 
 ## Architecure du projet
 
