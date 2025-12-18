@@ -67,6 +67,6 @@ import numpy
 
 ---
 
-# Architecture du serveur
+# Architecture du serveur (Diagramme UML)
 
 !["Schéma présentant l'architecture du serveur"](./images/serverUML.png)
