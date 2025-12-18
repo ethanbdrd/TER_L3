@@ -31,9 +31,12 @@ pip install Flask
 flask --app flaskServer.py run
 ``` 
 
-- Blibliothèque PILLOW ( traitement des images )
+- Blibliothèque Keras
+```bash
+pip install --upgrade keras
+```
 ```python
-from PIL import Image
+import keras
 ```
 
 ## Architecure du projet
