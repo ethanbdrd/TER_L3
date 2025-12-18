@@ -3,6 +3,9 @@ from flask import Flask
 from flask import request
 from flask import render_template
 
+# Importation de la librairie Pillow pour le traitement d'image
+from PIL import Image
+
 app = Flask(__name__)
 
 # Page d'envoie d'une image ou d'une donnée textuelle.
@@ -19,12 +22,24 @@ def traitement():
     message_retour = "" 
 
     if file.get("file"):
-        print("Logique avec une image")
+
+        print("Récupération de l'image...")
+        fichier = request.files['file']
+        image = Image.open(fichier.stream)
+
+        print("Propriétés de l'image")
+        print(f"Format : {image.format}, Taille : {image.size}")
+
         message_retour = "Traitement de l'image réussi"
 
     elif text.get("text"):
-        print("Logique avec du texte")
-        message_retour = "Traitement du texte réussi, texte reçus : " + text["text"]
+
+        print("Récupération du texte...")
+        userTexte = text["text"]
+
+        print(f"Texte reçus de la part d'un client : {userTexte}")
+
+        message_retour = "Traitement du texte réussi"
 
     else:
         print("Tentative d'envoie sans aucune données.")
