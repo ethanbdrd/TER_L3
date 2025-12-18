@@ -16,4 +16,9 @@ class requestObject:
             self.file = file
 
         return self
-        
+    
+    def getRequestType(self):
+        return self.inputType
+    
+    def getRessourceGivenByTheUser(self):
+        return self.getRequestType()
