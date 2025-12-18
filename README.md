@@ -36,6 +36,22 @@ flask --app flaskServer.py run
 from PIL import Image
 ```
 
+- Bibliothèque TenserFlow : Charger notre modèle pré-entrainé sur google collab
+```bash
+pip install tensorflow
+```
+```python
+import tensorflow
+```
+
+- Bibliothèque NumPy : Transformer et formater l'image en un tableau exploitable
+```bash
+pip install numpy
+```
+```python
+import numpy
+```
+
 ## Architecure du projet
 
 !["Schéma présentant l'architcture du projet"](./images/architectureProjet.png)

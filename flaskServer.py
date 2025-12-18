@@ -1,12 +1,12 @@
 # Importation des modules nécessaire au bon fonctionnement du serveur
-from flask import Flask
-from flask import request
-from flask import render_template
+from flask import Flask,request,render_template
 
 # Importation de la librairie Pillow pour le traitement d'image
 from PIL import Image
+from src.requestObject import requestObject
 
 app = Flask(__name__)
+
 
 # Page d'envoie d'une image ou d'une donnée textuelle.
 @app.route("/")
@@ -30,7 +30,12 @@ def traitement():
         print("Propriétés de l'image")
         print(f"Format : {image.format}, Taille : {image.size}")
 
-        message_retour = "Traitement de l'image réussi"
+        instanceModel = requestObject("file",text=None,file=image)
+        resultat,score=instanceModel.doPredictionOnFile()
+        image.close()
+
+        pourcentage_score = round((1-score)*100,2)
+        return render_template('index.html',prediction=resultat,probability=pourcentage_score)
 
     elif text.get("text"):
 
