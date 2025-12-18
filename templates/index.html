@@ -51,7 +51,7 @@
                         document.getElementById('file-name-display').style.color = "#ee0505";
                 }
                 //Affiche un message d'erreur et bloque le redirect si il y a pas d'entrée uploadé
-                else if(document.getElementById('file-upload').files.length===0 || document.getElementById('text-upload').value.trim().length===0) {
+                else if(document.getElementById('file-upload').files.length===0 && document.getElementById('text-upload').value.trim().length===0) {
                     event.preventDefault()
                         document.getElementById('file-name-display').textContent = "Aucune entrée !";
                         document.getElementById('file-name-display').style.color = "#ee0505";
