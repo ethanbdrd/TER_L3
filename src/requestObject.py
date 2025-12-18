@@ -1,26 +1,23 @@
 import warnings
-import keras
 
-# GLOBALS
-IMAGE_SIZE = 180
+import tensorflow as tf
+import numpy as np
 
 class requestObject:
 
-    def __init__(self,inputType,model,text=None,file=None):
+    def __init__(self,inputType,text=None,file=None):
         
         if inputType != "text" and inputType != "file":
             warnings.warn("L'inputType n'est pas text ou file abbandon de la requête",UserWarning)
 
         self.inputType = inputType
-        self.model = model
+        self.model = tf.keras.models.load_model('elephantModel.h5')
 
         if inputType == "text":
             self.text = text
         else:
             self.file = file
 
-        return self
-    
     def getRequestType(self):
         return self.inputType
     
@@ -29,16 +26,18 @@ class requestObject:
             return self.text
         else:
             return self.file
+    
+    def doPredictionOnFile(self):
+        img = self.file.resize((128,128))
+
+        img_tableau = np.array(img)
+        img_tableau = np.expand_dims(img_tableau,axis=0)
+        img_tableau = img_tableau/255.0
+
+        prediction = self.model.predict(img_tableau)
+        score = float(prediction[0][0])
+
+        resultat = "C'est un élephant" if score<0.5 else "C'est pas un éléphant"
+
+        return resultat, score
         
-    def getPrediction(self):
-        
-        if self.getRequestType == "file":
-
-            img = keras.utils.load_img(self.getRessourceGivenByTheUser, target_size=IMAGE_SIZE)
-            img_array = keras.utils.img_to_array(img)
-            img_array = keras.ops.expand_dims(img_array, 0) # Create batch axis
-
-            predictions = self.model.predict(img_array)
-            score = float(keras.ops.sigmoid(predictions[0][0]))
-
-            return score
