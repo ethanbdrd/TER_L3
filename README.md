@@ -31,12 +31,25 @@ pip install Flask
 flask --app flaskServer.py run
 ``` 
 
-- Blibliothèque Keras
+- Blibliothèque PILLOW ( traitement des images )
+```python
+from PIL import Image
+```
+
+- Bibliothèque TenserFlow : Charger notre modèle pré-entrainé sur google collab
 ```bash
-pip install --upgrade keras
+pip install tensorflow
 ```
 ```python
-import keras
+import tensorflow
+```
+
+- Bibliothèque NumPy : Transformer et formater l'image en un tableau exploitable
+```bash
+pip install numpy
+```
+```python
+import numpy
 ```
 
 ## Architecure du projet
