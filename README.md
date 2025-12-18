@@ -55,3 +55,7 @@ import numpy
 ## Architecure du projet
 
 !["Schéma présentant l'architcture du projet"](./images/architectureProjet.png)
+
+## Architecture du serveur
+
+!["Schéma présentant l'architecture du serveur"](./images/serverUML.png)
