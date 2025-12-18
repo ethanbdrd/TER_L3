@@ -29,6 +29,7 @@ class requestObject:
     
     def doPredictionOnFile(self):
         img = self.file.resize((128,128))
+        print(img)
 
         img_tableau = np.array(img)
         img_tableau = np.expand_dims(img_tableau,axis=0)
