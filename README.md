@@ -28,10 +28,11 @@ pip install Flask
 ```
 ```python
 # Lancement d'un serveur flask local.
-flask --app flaskServer.py run ``` 
+flask --app flaskServer.py run
+``` 
 
 - Blibliothèque PILLOW ( traitement des images )
-```
+```python
 from PIL import Image
 ```
 
