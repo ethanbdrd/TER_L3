@@ -14,16 +14,18 @@ def index():
 @app.route("/predict", methods=["POST"])
 def traitement():
 
-    donnees = request.form
-    message_retour = ""
+    text = request.form
+    file = request.files
+    print(file)
+    message_retour = "" 
 
-    if donnees.get("file-upload"):
+    if file.get("file"):
         print("Logique avec une image")
         message_retour = "Traitement de l'image réussi"
 
-    elif donnees.get("text-upload"):
+    elif text.get("text"):
         print("Logique avec du texte")
-        message_retour = "Traitement du texte réussi"
+        message_retour = "Traitement du texte réussi, texte reçus : " + text["text"]
 
     else:
         print("Tentative d'envoie sans aucune données.")
