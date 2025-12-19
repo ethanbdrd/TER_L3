@@ -28,7 +28,7 @@ Accédez ensuite à l'interface via : `http://127.0.0.1:5000`
 
 #### Deux branches principales :
 - `main` : Version stable
-- `devlop` : Version en cours de développement
+- `develop` : Version en cours de développement
 
 Lorsque vous souhaitez développer une feature de votre côté :
 ```bash
