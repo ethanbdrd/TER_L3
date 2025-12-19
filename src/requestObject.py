@@ -1,22 +1,29 @@
-import warnings
-
-import tensorflow as tf
+#import de bibliothèque pour transformation d'images
 import numpy as np
+
+"""
+Cette classe a pour but de faire le lien entre le serveur et le modèle.
+Quand le serveur a besoin du modèle, il instancie cette classe en donnant le type de l'input, le modele et son contenu
+Pour l'instant un seul modèle est disponible, la reconnaissance d'éléphants
+L'objet a à disposition des méthodes dont DoPredictionOnFile, qui va renvoyer un score et une prédiction en fonction de l'image fournie
+"""
 
 class requestObject:
 
-    def __init__(self,inputType,text=None,file=None):
+    def __init__(self,inputType,model,text=None,file=None):
         
         if inputType != "text" and inputType != "file":
-            warnings.warn("L'inputType n'est pas text ou file abbandon de la requête",UserWarning)
+            raise ValueError(f"L'inputType '{inputType}' n'est pas supporté (attendu: 'text' ou 'file').")
 
         self.inputType = inputType
-        self.model = tf.keras.models.load_model('elephantModel.h5')
+        self.model = model # On stocke la référence au modèle déjà chargé par le serveur
 
         if inputType == "text":
             self.text = text
+            self.file = None
         else:
             self.file = file
+            self.text = None
 
     def getRequestType(self):
         return self.inputType
@@ -28,16 +35,21 @@ class requestObject:
             return self.file
     
     def doPredictionOnFile(self):
-        img = self.file.resize((128,128))
-        print(img)
+        if self.file is None:
+            return "Erreur : Pas de fichier", 0.0
+        
+        img = self.file.resize((128,128))   #Formatage de l'image en 128x128, format utilisé pour entrainé le modèle
 
+        #Traduction de l'image en tableau exploitable par le modèle
         img_tableau = np.array(img)
         img_tableau = np.expand_dims(img_tableau,axis=0)
         img_tableau = img_tableau/255.0
 
+        #Le modèle fait sa prédiction
         prediction = self.model.predict(img_tableau)
         score = float(prediction[0][0])
 
+        #Si score < 0.5, c'est que c'est la classe 0 donc un Éléphant
         resultat = "C'est un élephant" if score<0.5 else "C'est pas un éléphant"
 
         return resultat, score

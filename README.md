@@ -1,58 +1,49 @@
 # README : Projet CLIP 
 
-- L'objectif de ce projet est de réaliser un modèle nommé "CLIP" qui doit être capable de donner la phrase la plus proche d'une image ou l'inverse.
+L'objectif de ce projet est de réaliser un modèle nommé "CLIP" qui doit être capable de donner la phrase la plus proche d'une image ou inversement.
 
-## GitFlow
+## Installation et lancement
+Placez-vous à la racine du projet dans votre terminal.
+### Installation des dépendances
 
-- Deux branches principales main et devlop ; 
+```bash
+pip install -r requirements.txt
+```
 
-- Lorsque vous souhaitez développer une feature de votre côté :
+### Lancement d'un **serveur flask local**.
 ```bash
-git checkout develop
-```    
-```bash
-git branch feature/votrefeature
-```
-```bash
-git checkout feature/votrefeature
-```
-```bash
-git push -u origin feature/votrefeature
-```
+flask --app flaskServer.py run
+``` 
+Accédez ensuite à l'interface via : `http://127.0.0.1:5000`
+
 
 ## Technologies utilisées
 
-- Flask ( architecture serveur )
+- **Flask** : Architecture serveur et gestion des routes.
+- **PILLOW** : Traitement des images 
+- **TensorFlow** : Charger notre modèle pré-entrainé sur Google collab
+- **NumPy** : Transformer et formater l'image en une matrice exploitable par notre modèle
+
+## GitFlow
+
+#### Deux branches principales :
+- `main` : Version stable
+- `devlop` : Version en cours de développement
+
+Lorsque vous souhaitez développer une feature de votre côté :
 ```bash
-pip install Flask
-```
-```python
-# Lancement d'un serveur flask local.
-flask --app flaskServer.py run
-``` 
-
-- Blibliothèque PILLOW ( traitement des images )
-```python
-from PIL import Image
-```
-
-- Bibliothèque TenserFlow : Charger notre modèle pré-entrainé sur google collab
+git checkout develop
+git checkout -b feature/<votrefeature>
+```    
+Une fois terminé :
 ```bash
-pip install tensorflow
-```
-```python
-import tensorflow
-```
-
-- Bibliothèque NumPy : Transformer et formater l'image en un tableau exploitable
-```bash
-pip install numpy
-```
-```python
-import numpy
+git add <vosFichiersModifiés>
+git commit -m "<Message de commit>"
+git push -u origin feature/<votrefeature>
 ```
 
-## Architecure du projet
+
+## Architecture du projet
 
 !["Schéma présentant l'architcture du projet"](./images/architectureProjet.png)
 
