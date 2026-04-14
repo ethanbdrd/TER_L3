@@ -8,10 +8,18 @@ from PIL import Image
 import tensorflow as tf
 
 from src.requestObject import requestObject
-
+import numpy as np
 app = Flask(__name__)
 chargement_modele = tf.keras.models.load_model('elephantModel.h5') #Chargement du modèle
 
+
+model_clip_image = tf.keras.models.load_model('CNN_dog_bicycle.h5')
+
+# On crée l'encodeur qui s'arrête à la couche Dense
+image_encoder = tf.keras.Model(
+    inputs=model_clip_image.input, 
+    outputs=model_clip_image.get_layer("DenseLayer1").output
+)
 
 # Page d'envoi d'une image ou d'une donnée textuelle.
 @app.route("/")
@@ -22,6 +30,8 @@ def index():
 @app.route("/predict", methods=["GET"])
 def redirection():
     return redirect(url_for('index'))
+
+
 
 # Route gérant les données envoyée par l'utilisateur.
 @app.route("/predict", methods=["POST"])
@@ -35,11 +45,11 @@ def traitement():
         print("Récupération de l'image...")
         fichier = request.files['file']
         image = Image.open(fichier.stream)
-
+        image_redimensionnee = image.resize((256, 256))
         print("Propriétés de l'image")
         print(f"Format : {image.format}, Taille : {image.size}")
 
-        instanceModel = requestObject("file",chargement_modele,text=None,file=image)
+        instanceModel = requestObject("file",model_clip_image,text=None,file=image_redimensionnee)
         resultat,score=instanceModel.doPredictionOnFile()
 
         image.close()
