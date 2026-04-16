@@ -54,7 +54,6 @@ def traitement():
 
         image.close()
 
-        #Si le modèle tend vers 0, c'est un éléphant, donc confiance élevée
         pourcentage_score = round((1-score)*100,2)
         return render_template('index.html',prediction=resultat,probability=pourcentage_score)
 
