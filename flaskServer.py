@@ -8,13 +8,15 @@ from PIL import Image
 import tensorflow as tf
 
 from src.requestObject import requestObject
+from transformers import AutoTokenizer
 import numpy as np
 app = Flask(__name__)
 chargement_modele = tf.keras.models.load_model('elephantModel.h5') #Chargement du modèle
 
 
 model_clip_image = tf.keras.models.load_model('CNN_dog_bicycle.h5')
-
+modele_text=tf.keras.models.load_model('NLP_dog_bicycle.h5')
+tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
 # On crée l'encodeur qui s'arrête à la couche Dense
 image_encoder = tf.keras.Model(
     inputs=model_clip_image.input, 
@@ -45,17 +47,17 @@ def traitement():
         print("Récupération de l'image...")
         fichier = request.files['file']
         image = Image.open(fichier.stream)
-        image_redimensionnee = image.resize((256, 256))
+        
         print("Propriétés de l'image")
         print(f"Format : {image.format}, Taille : {image.size}")
 
-        instanceModel = requestObject("file",model_clip_image,text=None,file=image_redimensionnee)
+        instanceModel = requestObject("file",model_clip_image,text=None,file=image)
         resultat,score=instanceModel.doPredictionOnFile()
 
         image.close()
 
-        pourcentage_score = round((1-score)*100,2)
-        return render_template('index.html',prediction=resultat,probability=pourcentage_score)
+        
+        return render_template('index.html',prediction=resultat,probability=score)
 
     elif text.get("text"):
 
@@ -63,9 +65,10 @@ def traitement():
         userTexte = text["text"]
 
         print(f"Texte reçu de la part d'un client : {userTexte}")
-
-        message_retour = "Traitement du texte réussi (Fonctionnalité à venir)"
-        return render_template('index.html', prediction=message_retour, probability=1.0)
+        instanceModel = requestObject("text", modele_text, tokenizer=tokenizer, text=userTexte)
+        resultat, score = instanceModel.doPredictionOnText()
+        
+        return render_template('index.html', prediction=resultat, probability=score)
 
     
     #Ce cas est déjà traité car on ne laisse pas la possibilité de soumettre si il y a aucune donnée, mais on préfère laisser on sait jamais

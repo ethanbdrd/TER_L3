@@ -10,14 +10,14 @@ L'objet a à disposition des méthodes dont DoPredictionOnFile, qui va renvoyer 
 
 class requestObject:
 
-    def __init__(self,inputType,model,text=None,file=None):
+    def __init__(self,inputType,model,tokenizer=None,text=None,file=None):
         
         if inputType != "text" and inputType != "file":
             raise ValueError(f"L'inputType '{inputType}' n'est pas supporté (attendu: 'text' ou 'file').")
 
         self.inputType = inputType
         self.model = model # On stocke la référence au modèle déjà chargé par le serveur
-
+        self.tokenizer=tokenizer
         if inputType == "text":
             self.text = text
             self.file = None
@@ -53,4 +53,28 @@ class requestObject:
         resultat = "C'est un élephant" if score<0.5 else "C'est pas un éléphant"
 
         return resultat, score
+    
+
+    def doPredictionOnText(self):
+        if self.text is None:
+            return "Erreur : pas de texte", 0.0
+            
+        enc = self.tokenizer([self.text], truncation=True, padding="max_length", max_length=self.max_len, return_tensors="tf")
         
+        
+        prediction = self.model.predict({
+            "input_ids": enc["input_ids"], 
+            "attention_mask": enc["attention_mask"]
+        })
+        
+        score = float(prediction[0][0])
+        
+        # Confiance spécifique à la Sigmoid : distance à l'extrémité (0 ou 1) car le score est une probabilité binaire.
+        if score > 0.5:
+            resultat = "C'est un Vélo"
+            confiance = score * 100
+        else:
+            resultat = "C'est un Chien"
+            confiance = (1 - score) * 100
+            
+        return resultat, round(confiance, 2)
