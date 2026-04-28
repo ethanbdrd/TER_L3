@@ -14,7 +14,7 @@ class requestObject:
         
         if inputType != "text" and inputType != "file":
             raise ValueError(f"L'inputType '{inputType}' n'est pas supporté (attendu: 'text' ou 'file').")
-
+        self.max_len = 192
         self.inputType = inputType
         self.model = model # On stocke la référence au modèle déjà chargé par le serveur
         self.tokenizer=tokenizer
@@ -38,7 +38,8 @@ class requestObject:
         if self.file is None:
             return "Erreur : Pas de fichier", 0.0
         
-        img = self.file.resize((128,128))   #Formatage de l'image en 128x128, format utilisé pour entrainé le modèle
+        img = self.file.resize((256, 256))
+   
 
         #Traduction de l'image en tableau exploitable par le modèle
         img_tableau = np.array(img)

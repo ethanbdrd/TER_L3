@@ -3,21 +3,24 @@ from flask import Flask,request,render_template,redirect, url_for
 
 # Importation de la librairie Pillow pour le traitement d'image
 from PIL import Image
+from src.models_arch import build_cnn_model, build_nlp_model
 
 #Importation de la librarie tensorflow pour utilisation du modele
 import tensorflow as tf
 
 from src.requestObject import requestObject
 from transformers import AutoTokenizer
+
 import numpy as np
 app = Flask(__name__)
-chargement_modele = tf.keras.models.load_model('elephantModel.h5') #Chargement du modèle
 
+model_clip_image = build_cnn_model()
+modele_text = build_nlp_model()
+model_clip_image.load_weights("POIDS_CNN_dog_bicycle.weights.h5")
+modele_text.load_weights('POIDS_NLP_dog_bicycle.weights.h5')
 
-model_clip_image = tf.keras.models.load_model('CNN_dog_bicycle.h5')
-modele_text=tf.keras.models.load_model('NLP_dog_bicycle.h5')
 tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
-# On crée l'encodeur qui s'arrête à la couche Dense
+
 image_encoder = tf.keras.Model(
     inputs=model_clip_image.input, 
     outputs=model_clip_image.get_layer("DenseLayer1").output
@@ -77,4 +80,4 @@ def traitement():
         return "Erreur : Aucune donnée fournie", 400
     
 if __name__ == '__main__':
-     app.run(debug=True)
+     app.run(debug=True,port=5000,use_reloader=False)
