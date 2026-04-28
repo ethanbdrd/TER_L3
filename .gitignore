@@ -1,1 +1,4 @@
-NLP_dog_bicycle.h5
+echo "*.h5" >> .gitignore
+echo "*.weights.h5" >> .gitignore
+echo "__pycache__/" >> .gitignore
+echo "*.pyc" >> .gitignore
