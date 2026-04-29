@@ -1,3 +1,12 @@
+import os
+# ÉTAPE CRUCIALE : On force l'utilisation de l'ancien Keras AVANT tout le reste
+os.environ["TF_USE_LEGACY_KERAS"] = "1"
+
+import tensorflow as tf
+from flask import Flask, render_template, request
+
+# Maintenant seulement on importe tes architectures
+from src.models_arch import build_cnn_model, build_nlp_model
 # Importation des modules nécessaire au bon fonctionnement du serveur
 from flask import Flask,request,render_template,redirect, url_for
 
@@ -19,7 +28,7 @@ modele_text = build_nlp_model()
 model_clip_image.load_weights("POIDS_CNN_dog_bicycle.weights.h5")
 modele_text.load_weights('POIDS_NLP_dog_bicycle.weights.h5')
 
-tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
+tokenizer = AutoTokenizer.from_pretrained("./mon_modele_final")
 
 image_encoder = tf.keras.Model(
     inputs=model_clip_image.input, 

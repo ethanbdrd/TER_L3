@@ -21,7 +21,7 @@ def build_nlp_model():
     input_ids = layers.Input(shape=(192,), dtype="int32", name="input_ids")
     attention_mask = layers.Input(shape=(192,), dtype="int32", name="attention_mask")
     
-    bert_base = TFDistilBertModel.from_pretrained("distilbert-base-uncased")
+    bert_base = TFDistilBertModel.from_pretrained("./mon_modele_final")
     
     
     bert_output = layers.Lambda(
