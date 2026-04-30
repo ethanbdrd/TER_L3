@@ -10,6 +10,14 @@ Placez-vous à la racine du projet dans votre terminal.
 pip install -r requirements.txt
 ```
 
+### Téléchargement des modèles
+
+Veuillez vous rendre sur https://filesender.renater.fr/?s=download&token=0dfa4339-5872-495c-9024-6bb2605d1a7a , télécharger :
+- POIDS_CNN_dog_bicycle.weights.h5
+- POIDS_NLP_dog_bicycle.weights.h5
+- mon_modele_final
+Et les placer à la racine du projet.
+
 ### Lancement d'un **serveur flask local**.
 ```bash
 flask --app flaskServer.py run
