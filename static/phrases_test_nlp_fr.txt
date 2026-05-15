@@ -1,0 +1,25 @@
+PHRASES DE TEST POUR LE MODÈLE NLP (CHIEN vs VÉLO) - AVEC TRADUCTIONS
+
+1. VALIDATION DE BASE (Mots-clés directs)
+- A beautiful brown dog running in the park. | Un beau chien marron qui court dans le parc.
+- A professional racing bicycle on a paved road. | Un vélo de course professionnel sur une route goudronnée.
+- Small puppy playing with a ball. | Un petit chiot jouant avec une balle.
+- A mountain bike parked against a tree. | Un VTT garé contre un arbre.
+
+2. TESTS SÉMANTIQUES (Concepts et synonymes)
+- Man's best friend is wagging its tail. | Le meilleur ami de l'homme remue la queue.
+- A two-wheeled vehicle powered by pedals. | Un véhicule à deux roues propulsé par des pédales.
+- A golden retriever sitting on the porch. | Un golden retriever assis sur le porche.
+- I am riding my BMX at the skatepark. | Je fais du BMX au skatepark.
+
+3. TESTS DE CONTEXTE (Descriptions détaillées)
+- A furry animal barking at the mailman. | Un animal à poils aboyant sur le facteur.
+- A cyclist wearing a helmet during a competition. | Un cycliste portant un casque pendant une compétition.
+- The hound is chasing a rabbit through the forest. | Le limier poursuit un lapin à travers la forêt.
+- A vintage frame with shiny chrome handlebars. | Un cadre vintage avec un guidon chromé brillant.
+
+4. STRESS TESTS (Cas ambigus ou techniques)
+- A dog sitting inside a bicycle basket. | Un chien assis dans un panier de vélo.
+- The wheels are spinning fast. | Les roues tournent vite.
+- A robotic pet that looks like a canine. | Un animal de compagnie robotique qui ressemble à un canidé.
+- Iron horse. | Cheval de fer (surnom métaphorique du vélo).
