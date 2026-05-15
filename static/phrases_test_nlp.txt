@@ -1,0 +1,25 @@
+PHRASES DE TEST POUR LE MODÈLE NLP (CHIEN vs VÉLO)
+
+1. VALIDATION DE BASE
+- A beautiful brown dog running in the park.
+- A professional racing bicycle on a paved road.
+- Small puppy playing with a ball.
+- A mountain bike parked against a tree.
+
+2. TESTS SÉMANTIQUES (SYNONYMES)
+- Man's best friend is wagging its tail.
+- A two-wheeled vehicle powered by pedals.
+- A golden retriever sitting on the porch.
+- I am riding my BMX at the skatepark.
+
+3. TESTS DE CONTEXTE
+- A furry animal barking at the mailman.
+- A cyclist wearing a helmet during a competition.
+- The hound is chasing a rabbit through the forest.
+- A vintage frame with shiny chrome handlebars.
+
+4. STRESS TESTS (AMBIGUÏTÉ)
+- A dog sitting inside a bicycle basket.
+- The wheels are spinning fast.
+- A robotic pet that looks like a canine.
+- Iron horse.
