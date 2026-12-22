@@ -1,4 +1,5 @@
-echo "*.h5" >> .gitignore
-echo "*.weights.h5" >> .gitignore
-echo "__pycache__/" >> .gitignore
-echo "*.pyc" >> .gitignore
+*.h5
+__pycache__/
+*.pyc
+.DS_Store
+mon_modele_final/
