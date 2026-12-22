@@ -124,6 +124,7 @@ and open <http://127.0.0.1:5000>.
 | **Julian Mirio** | Flask server and routes, `requestObject` class, architecture diagrams, documentation |
 | **Ethan Baudrand** | Dataset, image classifier (CNN) and text classifier (DistilBERT) training, web interface, model integration |
 | **Matthias Meysonnet** | Model architectures for the server, text-model integration, server fixes |
+| **Thanis Dufayard** | Contributions across the project: models, server and interface |
 
 ## Credits
 
@@ -140,6 +141,6 @@ and open <http://127.0.0.1:5000>.
 
 Il s'agit d'un projet universitaire (TER de L3 Informatique, Faculté des Sciences, Université de Montpellier, 2025-2026). C'est une première étape vers un modèle de type CLIP, capable de relier une image à la phrase qui la décrit.
 
-Réalisé par Julian Mirio, Ethan Baudrand et Matthias Meysonnet.
+Réalisé par Julian Mirio, Ethan Baudrand, Matthias Meysonnet et Thanis Dufayard.
 
 </details>
